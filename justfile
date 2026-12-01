@@ -327,8 +327,9 @@ sample-rust-moonbit-rust-build:
 
 sample-rust-moonbit-moonbit-bindings:
     rm -rf "{{ sample_rust_moonbit_dir }}/moonbit-ping/gen" "{{ sample_rust_moonbit_dir }}/moonbit-ping/interface" "{{ sample_rust_moonbit_dir }}/moonbit-ping/world"
-    cd "{{ sample_rust_moonbit_dir }}/moonbit-ping" && wit-bindgen moonbit ../wit/ping.wit --world ping-world --out-dir . --derive-show --derive-eq
+    cd "{{ sample_rust_moonbit_dir }}/moonbit-ping" && wit-bindgen moonbit ../wit/ping.wit --world ping-world --out-dir . --derive-show --derive-eq --ignore-module-file --project-name oden/sample
     cp "{{ sample_rust_moonbit_dir }}/moonbit-ping/src/ping.mbt" "{{ sample_rust_moonbit_dir }}/moonbit-ping/gen/interface/oden/sample/bridge/stub.mbt"
+    cd "{{ sample_rust_moonbit_dir }}/moonbit-ping" && moon fmt
 
 sample-rust-moonbit-moonbit-build: sample-rust-moonbit-moonbit-bindings
     cd "{{ sample_rust_moonbit_dir }}/moonbit-ping" && moon build --target wasm --release

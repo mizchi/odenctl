@@ -1,6 +1,19 @@
 name: Rust MoonBit Smoke
 
 on:
+  pull_request:
+    paths:
+      - examples/rust-moonbit-release/**
+      - .github/workflows/rust-moonbit-smoke.yml
+      - justfile
+      - tools/scripts/install-wasm-ci-tools.sh
+  push:
+    branches: [main]
+    paths:
+      - examples/rust-moonbit-release/**
+      - .github/workflows/rust-moonbit-smoke.yml
+      - justfile
+      - tools/scripts/install-wasm-ci-tools.sh
   workflow_dispatch:
 
 concurrency:
