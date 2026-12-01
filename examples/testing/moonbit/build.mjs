@@ -58,6 +58,7 @@ writeFileSync(
 for (const file of ["implementation.mbt", "pricing.mbt"]) {
   cpSync(resolve(app, file), resolve(checks, file));
 }
+run("moon", ["fmt"], generated);
 run("moon", ["build", "--target", "wasm", "--release"], generated);
 const embedded = resolve(app, "target/embedded.wasm");
 const component = resolve(app, "target/tests.wasm");

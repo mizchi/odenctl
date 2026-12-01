@@ -6,9 +6,10 @@ core_wasm := "_build/wasm/release/build/gen/gen.wasm"
 
 bindings:
     wit-bindgen moonbit ../interop/wit --world probe-world --out-dir . --derive-show --derive-eq
-    cp src/probe.mbt gen/world/probeWorld/stub.mbt
+    cp src/probe.mbt gen/world/probe-world/stub.mbt
 
 build: bindings
+    moon fmt
     moon build --target wasm --release
     mkdir -p target
     wasm-tools component embed ../interop/wit "{{ core_wasm }}" --encoding utf16 --output "{{ embedded }}"

@@ -166,7 +166,7 @@ service-moonbit-build: telemetry-bindgen-install
 
 # Pin generators locally; leave the user's global tools untouched.
 telemetry-bindgen-install:
-    if ! "$WIT_BINDGEN" --version 2>/dev/null | rg -q '0\.62\.0'; then cargo install --root target/telemetry-tools --locked wit-bindgen-cli --version 0.62.0; fi
+    if ! "$WIT_BINDGEN" --version 2>/dev/null | grep -q '0\.62\.0'; then cargo install --root target/telemetry-tools --locked wit-bindgen-cli --version 0.62.0; fi
 
 telemetry-tools: telemetry-bindgen-install
     if ! target/telemetry-tools/bin/wac --version >/dev/null 2>&1; then cargo install --root target/telemetry-tools --git "{{ wac_git_url }}" {{ wac_git_ref_arg }} --locked wac-cli; fi
@@ -282,6 +282,7 @@ minimal-moonbit-build: telemetry-bindgen-install
     "$WIT_BINDGEN" moonbit examples/minimal-command/command.wit --world command --out-dir examples/minimal-command/target/moonbit
     rm -f examples/minimal-command/target/moonbit/gen/interface/wasi/cli/run/stub.mbt
     cp examples/minimal-command/command.mbt examples/minimal-command/target/moonbit/gen/interface/wasi/cli/run/implementation.mbt
+    cd examples/minimal-command/target/moonbit && moon fmt
     cd examples/minimal-command/target/moonbit && moon build --target wasm --release
     wasm-tools component embed examples/minimal-command/command.wit examples/minimal-command/target/moonbit/_build/wasm/release/build/gen/gen.wasm --world command --encoding utf16 -o examples/minimal-command/target/moonbit.embedded.wasm
     wasm-tools component new examples/minimal-command/target/moonbit.embedded.wasm -o examples/minimal-command/target/moonbit.wasm
@@ -327,8 +328,9 @@ sample-rust-moonbit-rust-build:
 
 sample-rust-moonbit-moonbit-bindings:
     rm -rf "{{ sample_rust_moonbit_dir }}/moonbit-ping/gen" "{{ sample_rust_moonbit_dir }}/moonbit-ping/interface" "{{ sample_rust_moonbit_dir }}/moonbit-ping/world"
-    cd "{{ sample_rust_moonbit_dir }}/moonbit-ping" && wit-bindgen moonbit ../wit/ping.wit --world ping-world --out-dir . --derive-show --derive-eq
+    cd "{{ sample_rust_moonbit_dir }}/moonbit-ping" && wit-bindgen moonbit ../wit/ping.wit --world ping-world --out-dir . --derive-show --derive-eq --ignore-module-file --project-name oden/sample
     cp "{{ sample_rust_moonbit_dir }}/moonbit-ping/src/ping.mbt" "{{ sample_rust_moonbit_dir }}/moonbit-ping/gen/interface/oden/sample/bridge/stub.mbt"
+    cd "{{ sample_rust_moonbit_dir }}/moonbit-ping" && moon fmt
 
 sample-rust-moonbit-moonbit-build: sample-rust-moonbit-moonbit-bindings
     cd "{{ sample_rust_moonbit_dir }}/moonbit-ping" && moon build --target wasm --release
