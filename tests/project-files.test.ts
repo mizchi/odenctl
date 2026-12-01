@@ -260,7 +260,7 @@ test("Rust and MoonBit release sample composes a runtime worker", async () => {
   const wacCallerWit = await readFile("examples/rust-moonbit-release/wit/wac-caller.wit", "utf8");
   const wacCallerCargo = await readFile("examples/rust-moonbit-release/rust-wac-caller/Cargo.toml", "utf8");
   const wacCallerLib = await readFile("examples/rust-moonbit-release/rust-wac-caller/src/lib.rs", "utf8");
-  const moonbitModule = await readFile("examples/rust-moonbit-release/moonbit-ping/moon.mod.json", "utf8");
+  const moonbitModule = await readFile("examples/rust-moonbit-release/moonbit-ping/moon.mod", "utf8");
   const moonbitPing = await readFile("examples/rust-moonbit-release/moonbit-ping/src/ping.mbt", "utf8");
 
   assert.match(justfile, /^sample-rust-moonbit-build:/m);
@@ -300,7 +300,7 @@ test("Rust and MoonBit release sample composes a runtime worker", async () => {
   assert.match(rustLib, /bridge::ping\(35\)/);
   assert.match(wacCallerCargo, /name = "rust-moonbit-wac-caller"/);
   assert.match(wacCallerLib, /bridge::ping\(35\)/);
-  assert.match(moonbitModule, /"name": "oden\/sample"/);
+  assert.match(moonbitModule, /^name\s*=\s*"oden\/sample"$/m);
   assert.match(moonbitPing, /pub fn ping\(value : UInt\) -> UInt/);
 });
 

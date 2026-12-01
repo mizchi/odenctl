@@ -282,6 +282,7 @@ minimal-moonbit-build: telemetry-bindgen-install
     "$WIT_BINDGEN" moonbit examples/minimal-command/command.wit --world command --out-dir examples/minimal-command/target/moonbit
     rm -f examples/minimal-command/target/moonbit/gen/interface/wasi/cli/run/stub.mbt
     cp examples/minimal-command/command.mbt examples/minimal-command/target/moonbit/gen/interface/wasi/cli/run/implementation.mbt
+    cd examples/minimal-command/target/moonbit && moon fmt
     cd examples/minimal-command/target/moonbit && moon build --target wasm --release
     wasm-tools component embed examples/minimal-command/command.wit examples/minimal-command/target/moonbit/_build/wasm/release/build/gen/gen.wasm --world command --encoding utf16 -o examples/minimal-command/target/moonbit.embedded.wasm
     wasm-tools component new examples/minimal-command/target/moonbit.embedded.wasm -o examples/minimal-command/target/moonbit.wasm
