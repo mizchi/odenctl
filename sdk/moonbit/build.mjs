@@ -36,6 +36,7 @@ export function build(appPath = ".", options = {}) {
     writeFileSync(resolve(directory, "moon.pkg.json"), JSON.stringify(pkg, null, 2));
     writeFileSync(resolve(directory, "implementation.mbt"), implementation + "\n");
   }
+  run("moon", ["fmt"], generated);
   run("moon", ["build", "--target", "wasm", "--release"], generated);
   const embedded = resolve(app, "target/embedded.wasm");
   const component = resolve(app, "target/service.wasm");

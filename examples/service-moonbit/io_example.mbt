@@ -7,30 +7,30 @@ async fn io_example(path : String) -> Json? {
   let value : Json = match path {
     "/io/env" =>
       {
-        "value": @service.env("IO_VALUE").unwrap_or("").to_json(),
-        "missing": (@service.env("UNGRANTED_ENV") is None).to_json(),
+        "value": ToJson::to_json(@service.env("IO_VALUE").unwrap_or("")),
+        "missing": ToJson::to_json((@service.env("UNGRANTED_ENV") is None)),
       }
     "/io/read" =>
       match @service.read_file("/data/input.txt", 1024) {
-        Ok(bytes) => { "value": @utf8.decode(bytes).to_json() }
+        Ok(bytes) => { "value": ToJson::to_json(@utf8.decode(bytes)) }
         Err(_) => { "error": "read failed" }
       }
     "/io/write" =>
       {
-        "ok": (@service.write_file(
+        "ok": ToJson::to_json((@service.write_file(
           "/data/output.txt",
           @utf8.encode("written 日本語"),
         )
-        is Ok(_)).to_json(),
+        is Ok(_))),
       }
     "/io/readonly" =>
       {
-        "rejected": (@service.write_file("/readonly/output.txt", b"") is Err(_)).to_json(),
+        "rejected": ToJson::to_json((@service.write_file("/readonly/output.txt", b"") is Err(_))),
       }
     "/io/read-limit" =>
       {
-        "rejected": (@service.read_file("/data/input.txt", 1)
-        is Err(@service.BodyTooLarge)).to_json(),
+        "rejected": ToJson::to_json((@service.read_file("/data/input.txt", 1)
+        is Err(@service.BodyTooLarge))),
       }
     "/io/escape" | "/io/parent" | "/io/missing" | "/io/ungranted" => {
       let file = match path {
@@ -39,7 +39,7 @@ async fn io_example(path : String) -> Json? {
         "/io/missing" => "/data/missing.txt"
         _ => "/ungranted/file"
       }
-      { "rejected": (@service.read_file(file, 1024) is Err(_)).to_json() }
+      { "rejected": ToJson::to_json((@service.read_file(file, 1024) is Err(_))) }
     }
     "/io/fetch" | "/io/http-denied" | "/io/http-limit" => {
       let result = @service.fetch(
@@ -69,18 +69,18 @@ async fn io_example(path : String) -> Json? {
               @utf8.decode(Bytes::from_array(pair.1[:])) == "yes"
             })
             {
-              "status": response.status.to_json(),
-              "header": header.to_json(),
-              "value": @utf8.decode(response.body).to_json(),
+              "status": ToJson::to_json(response.status),
+              "header": ToJson::to_json(header),
+              "value": ToJson::to_json(@utf8.decode(response.body)),
             }
           }
           Err(_) => { "error": "fetch failed" }
         }
       } else if path == "/io/http-limit" {
-        { "rejected": (result is Err(@service.BodyTooLarge)).to_json() }
+        { "rejected": ToJson::to_json((result is Err(@service.BodyTooLarge))) }
       } else {
         {
-          "rejected": (result is Err(@service.Http(@types.HttpRequestDenied))).to_json(),
+          "rejected": ToJson::to_json((result is Err(@service.Http(@types.HttpRequestDenied)))),
         }
       }
     }
@@ -101,7 +101,7 @@ async fn io_example(path : String) -> Json? {
         },
       )
       if path == "/io/durable-denied" {
-        { "rejected": (result is Err(@objects.BindingDenied)).to_json() }
+        { "rejected": ToJson::to_json((result is Err(@objects.BindingDenied))) }
       } else {
         match result {
           Ok(response) =>

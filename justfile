@@ -166,7 +166,7 @@ service-moonbit-build: telemetry-bindgen-install
 
 # Pin generators locally; leave the user's global tools untouched.
 telemetry-bindgen-install:
-    if ! "$WIT_BINDGEN" --version 2>/dev/null | rg -q '0\.62\.0'; then cargo install --root target/telemetry-tools --locked wit-bindgen-cli --version 0.62.0; fi
+    if ! "$WIT_BINDGEN" --version 2>/dev/null | grep -q '0\.62\.0'; then cargo install --root target/telemetry-tools --locked wit-bindgen-cli --version 0.62.0; fi
 
 telemetry-tools: telemetry-bindgen-install
     if ! target/telemetry-tools/bin/wac --version >/dev/null 2>&1; then cargo install --root target/telemetry-tools --git "{{ wac_git_url }}" {{ wac_git_ref_arg }} --locked wac-cli; fi

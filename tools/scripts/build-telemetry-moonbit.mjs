@@ -74,6 +74,7 @@ cpSync(
   resolve(provider, "implementation.mbt"),
   resolve(operations, "implementation.mbt"),
 );
+run("moon", ["fmt"], generated);
 run("moon", ["build", "--target", "wasm", "--release"], generated);
 const embedded = resolve(provider, "target/embedded.wasm");
 const component = resolve(provider, "target/provider.wasm");
