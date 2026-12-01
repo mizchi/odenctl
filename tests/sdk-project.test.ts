@@ -20,7 +20,7 @@ for (const language of ["rust", "moonbit"]) {
     assert.notEqual(repeat.status, 0, "init must not overwrite an existing project");
     if (process.env.ODEN_SDK_PACKAGES) {
       const packages = resolve(process.env.ODEN_SDK_PACKAGES);
-      const archive = join(packages, language === "rust" ? "oden-service-sdk-0.1.0.crate" : "oden-moonbit-service-sdk-0.1.0.tgz");
+      const archive = join(packages, language === "rust" ? "oden-service-sdk-0.1.0.crate" : "oden-moonbit-service-sdk-0.1.1.tgz");
       const extracted = join(dir, "extracted"); await mkdir(extracted);
       const unpacked = spawnSync("tar", ["xzf", archive, "-C", extracted], { encoding: "utf8" });
       assert.equal(unpacked.status, 0, unpacked.stderr);

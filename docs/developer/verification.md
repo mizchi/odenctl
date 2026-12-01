@@ -72,7 +72,7 @@ rollback.
 Run `just sdk-pack` from the runtime source tree to produce local distribution files:
 
 - `target/sdk-packages/oden-service-sdk-0.1.0.crate`
-- `target/sdk-packages/oden-moonbit-service-sdk-0.1.0.tgz`
+- `target/sdk-packages/oden-moonbit-service-sdk-0.1.1.tgz`
 
 The Cargo package is verified by compiling its extracted contents. The MoonBit
 package includes WASI and Durable Object WIT contracts as regular files.

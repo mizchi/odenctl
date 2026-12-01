@@ -158,7 +158,7 @@ distributions can also be produced by the
 
 Extract the Rust `.crate` and use its directory as a Cargo path dependency.
 Install the MoonBit `.tgz` with
-`pnpm add /absolute/path/to/oden-moonbit-service-sdk-0.1.0.tgz`;
+`pnpm add /absolute/path/to/oden-moonbit-service-sdk-0.1.1.tgz`;
 `@oden/moonbit-service-sdk/build` exports `build(appDirectory)`.
 The app's generated binding imports continue to use `oden/service-sdk/...`.
 
